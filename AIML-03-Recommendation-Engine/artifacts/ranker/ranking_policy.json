@@ -1,0 +1,90 @@
+{
+  "status": "promoted",
+  "reason": "Passed chronological offline promotion gate",
+  "control": {
+    "users": 92,
+    "recall@20": 0.8827898550724638,
+    "ndcg@20": 0.43519731360127206,
+    "auc_roc": 0.932215518805469,
+    "ece": 0.058488238695652166,
+    "log_loss": 0.11581926329404939
+  },
+  "treatment": {
+    "users": 92,
+    "recall@20": 0.8864130434782609,
+    "ndcg@20": 0.4377816356447438,
+    "auc_roc": 0.9272369631322243,
+    "ece": 0.06328671755434781,
+    "log_loss": 0.1313652893329388
+  },
+  "deltas": {
+    "recall_delta": 0.0036231884057971175,
+    "ndcg_delta": 0.002584322043471754
+  },
+  "validation_metrics": {
+    "dcn_ranker": {
+      "val_auc": 0.9546980688167827,
+      "val_ece": 0.004384521265130285,
+      "val_logloss": 0.1637200729614716,
+      "raw_val_ece": 0.013174881349174591,
+      "raw_val_logloss": 0.1646981698631742,
+      "calibration": {
+        "scale": 1.0412801288584344,
+        "bias": 0.1646830042764843
+      }
+    },
+    "wide_and_deep_ranker": {
+      "val_auc": 0.9554639251053818,
+      "val_ece": 0.007108140493921784,
+      "val_logloss": 0.1673269952407565,
+      "raw_val_ece": 0.020251564742282898,
+      "raw_val_logloss": 0.1693056180797854,
+      "calibration": {
+        "scale": 1.0502953655278706,
+        "bias": 0.24231004373616977
+      }
+    },
+    "val_auc": 0.9546980688167827,
+    "val_ece": 0.004384521265130285,
+    "val_logloss": 0.1637200729614716,
+    "train_examples": 8885,
+    "validation_examples": 1010
+  },
+  "gate_checks": {
+    "min_recall_delta": {
+      "threshold": 0.0,
+      "actual": 0.0036231884057971175,
+      "passed": true
+    },
+    "min_ndcg_delta": {
+      "threshold": 0.0,
+      "actual": 0.002584322043471754,
+      "passed": true
+    },
+    "min_ndcg": {
+      "threshold": 0.35,
+      "actual": 0.4377816356447438,
+      "passed": true
+    },
+    "min_auc": {
+      "threshold": 0.72,
+      "actual": 0.9546980688167827,
+      "passed": true
+    },
+    "max_ece": {
+      "threshold": 0.05,
+      "actual": 0.004384521265130285,
+      "passed": true
+    },
+    "min_retrieval_recall": {
+      "threshold": 0.4,
+      "actual": 0.9660193920135498,
+      "passed": true
+    },
+    "max_p95_latency_ms": {
+      "threshold": 45.0,
+      "actual": 0.03815994132310152,
+      "passed": true
+    }
+  }
+}

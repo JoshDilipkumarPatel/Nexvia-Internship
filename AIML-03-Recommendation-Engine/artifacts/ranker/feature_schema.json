@@ -1,0 +1,8 @@
+{
+  "features": [
+    "user_history_log",
+    "item_popularity_log",
+    "item_recency_decay",
+    "retrieval_similarity"
+  ]
+}

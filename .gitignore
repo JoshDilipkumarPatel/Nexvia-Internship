@@ -79,7 +79,7 @@ events/*.jsonl
 # Model binaries & caches
 models/*.joblib
 !models/.gitkeep
-artifacts/
+# artifacts/
 artifacts_*/
 triton/model_repository/**/1/
 triton/model_repository/**/model.savedmodel/

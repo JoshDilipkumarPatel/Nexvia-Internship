@@ -62,7 +62,7 @@ data/raw/*
 !data/raw/demo_ratings.csv
 *.zip
 
-artifacts/
+# artifacts/
 artifacts_*/
 events/*.jsonl
 !events/.gitkeep

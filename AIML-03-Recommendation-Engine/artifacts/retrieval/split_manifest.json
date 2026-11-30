@@ -1,0 +1,8 @@
+{
+  "train_end_timestamp": 1705038200,
+  "validation_end_timestamp": 1705758200,
+  "test_start_timestamp": 1705760000,
+  "train_interactions": 2800,
+  "validation_interactions": 400,
+  "test_interactions": 800
+}
