@@ -66,6 +66,7 @@ artifacts/
 artifacts_*/
 events/*.jsonl
 !events/.gitkeep
+!events/online_events.jsonl
 
 # Triton generated model bundles (synced via sync_triton_models.py)
 triton/model_repository/**/1/

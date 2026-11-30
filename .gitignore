@@ -74,6 +74,7 @@ training.err
 mlruns/
 events/*.jsonl
 !events/.gitkeep
+!events/online_events.jsonl
 
 # Model binaries & caches
 models/*.joblib
