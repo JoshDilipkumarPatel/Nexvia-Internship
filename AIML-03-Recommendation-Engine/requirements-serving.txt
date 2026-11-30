@@ -1,0 +1,7 @@
+tensorflow>=2.16,<2.19
+faiss-cpu>=1.8
+redis>=5.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+numpy>=1.26

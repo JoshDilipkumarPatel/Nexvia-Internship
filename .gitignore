@@ -1,0 +1,86 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Testing & quality caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.hypothesis/
+.impeccable/
+.codex-build/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large datasets & raw files (excluded from GitHub)
+data/*.csv
+data/raw/*
+!data/raw/.gitkeep
+!data/.gitkeep
+!data/raw/demo_movies.csv
+!data/raw/demo_ratings.csv
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+
+# Runtime databases & logs
+*.db
+mlflow.db
+sentinel.db
+training.log
+training.err
+mlruns/
+events/*.jsonl
+!events/.gitkeep
+
+# Model binaries & caches
+models/*.joblib
+!models/.gitkeep
+artifacts/
+artifacts_*/
+triton/model_repository/**/1/
+triton/model_repository/**/model.savedmodel/
+reports/*.html
+!reports/.gitkeep

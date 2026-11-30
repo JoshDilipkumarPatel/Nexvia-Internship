@@ -1,0 +1,29 @@
+name: "retrieval_user"
+platform: "tensorflow_savedmodel"
+max_batch_size: 1024
+input [
+  {
+    name: "ids"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+    reshape: { shape: [ ] }
+  }
+]
+output [
+  {
+    name: "embedding"
+    data_type: TYPE_FP32
+    dims: [ 64 ]
+  }
+]
+dynamic_batching {
+  preferred_batch_size: [ 32, 64, 128 ]
+  max_queue_delay_microseconds: 1000
+}
+parameters [
+  {
+    key: "TF_SIGNATURE_DEF"
+    value: { string_value: "serve" }
+  }
+]
+instance_group [{ kind: KIND_CPU }]

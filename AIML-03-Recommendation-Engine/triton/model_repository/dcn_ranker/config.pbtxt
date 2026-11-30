@@ -1,0 +1,28 @@
+name: "dcn_ranker"
+platform: "tensorflow_savedmodel"
+max_batch_size: 1024
+input [
+  {
+    name: "features"
+    data_type: TYPE_FP32
+    dims: [ 4 ]
+  }
+]
+output [
+  {
+    name: "click_probability"
+    data_type: TYPE_FP32
+    dims: [ 1 ]
+  }
+]
+dynamic_batching {
+  preferred_batch_size: [ 32, 64, 128 ]
+  max_queue_delay_microseconds: 1000
+}
+parameters [
+  {
+    key: "TF_SIGNATURE_DEF"
+    value: { string_value: "serve" }
+  }
+]
+instance_group [{ kind: KIND_CPU }]

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="An interactive two stage recommendation engine demo with retrieval, ranking, and measured evaluation." />
+    <meta property="og:title" content="Two stage recommendation engine demo" />
+    <meta property="og:description" content="Run a recommendation request and inspect retrieval, ranking, and fallback behavior." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <title>Two stage recommendation engine demo</title>
+  </head>
+  <body>
+    <div id="ambient-backdrop" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" aria-label="Primary navigation">
+      <nav class="nav-shell">
+        <a class="brand" href="#top" aria-label="Recommendation engine home"><span class="brand-mark">R</span> Rec engine</a>
+        <div class="nav-links" aria-label="Desktop navigation">
+          <a href="#demo">Live demo</a>
+          <a href="#system">System</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </nav>
+      <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+        <a href="#demo">Live demo</a><a href="#system">System</a><a href="#evidence">Evidence</a><a href="#faq">FAQ</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="top" class="hero section-shell">
+        <p class="eyebrow">Two stage recommendation engine</p>
+        <h1 class="heading-1 hero-heading">Find the right items<br />before users have to search</h1>
+        <p class="body-2 hero-copy">A retrieval and ranking system that turns a large catalog into a focused recommendation list, with measurable quality gates and reliable fallback paths.</p>
+        <a class="button button-primary" href="#demo">Run a recommendation <span aria-hidden="true">→</span></a>
+        <p class="proof-line">Generated demo: treatment Recall at 20 reached 0.3191 across 100 held out users</p>
+        <div id="live-pipeline" class="hero-visual" data-stage="idle" aria-label="Recommendation system flow">
+          <div class="visual-source" data-pipeline-step="retrieve"><span>Catalog</span><strong>300 items</strong></div>
+          <div class="visual-arrow" aria-hidden="true">→</div>
+          <div class="visual-source" data-pipeline-step="rank"><span>Signals</span><strong>4,000 events</strong></div>
+          <div class="visual-arrow" aria-hidden="true">→</div>
+          <div class="visual-result" data-pipeline-step="diversify"><span id="pipeline-label">For user 42</span><strong id="pipeline-result">20 ranked items</strong><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <section class="tagline-section section-shell" aria-label="Core benefit">
+        <p id="tagline-reveal" class="heading-3 tagline">A short list that respects user history.<br /> A ranking decision you can measure.</p>
+      </section>
+
+      <section id="demo" class="demo-section section-shell reveal">
+        <div class="section-intro"><p class="eyebrow">Interactive demo</p><h2 class="heading-2">Ask the system for a ranked list</h2><p class="body-3">Known users use retrieval and ranking. A new user receives a safe popularity fallback.</p></div>
+        <div class="demo-layout">
+          <form id="recommendation-form" class="request-form" novalidate>
+            <label class="field-label" for="user-id">User ID</label>
+            <input id="user-id" name="userId" inputmode="numeric" value="1" required aria-describedby="user-help" />
+            <p id="user-help" class="caption-2">Try 1 for a known demo user or 9999 for a new user.</p>
+            <label class="field-label" for="categories">Category preference <span class="optional">Optional</span></label>
+            <input id="categories" name="categories" placeholder="Action, Comedy" />
+            <div class="category-chips" aria-label="Quick category preferences">
+              <button type="button" class="category-chip" data-category="Action">Action</button>
+              <button type="button" class="category-chip" data-category="Comedy">Comedy</button>
+              <button type="button" class="category-chip" data-category="Drama">Drama</button>
+              <button type="button" class="category-chip" data-category="Sci-Fi">Sci-Fi</button>
+              <button type="button" class="category-chip" data-category="Thriller">Thriller</button>
+            </div>
+            <label class="field-label" for="variant">Ranking path</label>
+            <select id="variant" name="variant" aria-describedby="variant-help"><option value="control">Baseline — retrieval order</option><option value="treatment">Experiment — ranker order</option></select>
+            <p id="variant-help" class="caption-2">Baseline keeps the retrieved order. Experiment lets the ranking model reorder that shortlist.</p>
+            <button class="button button-primary form-button" type="submit">Run a recommendation <span aria-hidden="true">→</span></button>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </form>
+          <aside class="results-panel" aria-label="Recommendation results">
+            <div class="results-header"><div><p class="caption-3">Recommendation response</p><h3 class="heading-6" id="results-title">Ready for a request</h3></div><span id="source-badge" class="source-badge">Waiting</span></div>
+            <p id="results-announcement" class="visually-hidden" role="status"></p>
+            <p id="results-copy" class="body-6">Run the demo to see ranked items and the response source.</p>
+            <ol class="stage-rail" aria-label="Recommendation progress">
+              <li data-stage-step="retrieve"><span>1</span>Retrieve</li>
+              <li data-stage-step="rank"><span>2</span>Rank</li>
+              <li data-stage-step="diversify"><span>3</span>Prepare the list</li>
+            </ol>
+            <ol id="results-list" class="results-list" aria-label="Ranked items"></ol>
+            <p id="session-memory-status" class="session-memory-status" aria-live="polite">Choose a title to teach the next request about this session.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="system" class="benefits-section section-shell reveal">
+        <div class="section-intro"><p class="eyebrow">Built for the full path</p><h2 class="heading-2">More than a model endpoint</h2></div>
+        <div class="benefit-grid">
+          <article class="benefit-card"><p class="card-number">01</p><h3 class="heading-5">Recover relevant candidates</h3><p class="body-6">TensorFlow Recommenders produces user and item embeddings. FAISS searches the item space before expensive ranking work begins.</p></article>
+          <article class="benefit-card"><p class="card-number">02</p><h3 class="heading-5">Rank with evidence</h3><p class="body-6">The DCN ranker receives history, popularity, item recency, and retrieval similarity from the same feature contract used in training.</p></article>
+          <article class="benefit-card"><p class="card-number">03</p><h3 class="heading-5">Stay useful under uncertainty</h3><p class="body-6">Unknown users receive popularity or category aware recommendations while Redis caches responses by model version and experiment path.</p></article>
+        </div>
+      </section>
+
+      <section class="flow-section section-shell reveal" aria-labelledby="flow-title">
+        <div class="section-intro"><p class="eyebrow">System flow</p><h2 id="flow-title" class="heading-2">Retrieve, rank, measure</h2></div>
+        <ol class="system-flow">
+          <li><span>01</span><div><h3 class="heading-6">Retrieve</h3><p class="body-6">Two towers encode the user and catalog. FAISS returns a focused candidate set.</p></div></li>
+          <li><span>02</span><div><h3 class="heading-6">Rank</h3><p class="body-6">The ranker scores candidate features and returns the final list.</p></div></li>
+          <li><span>03</span><div><h3 class="heading-6">Measure</h3><p class="body-6">Offline Recall and NDCG gate changes. Exposure and click events support the online test.</p></div></li>
+        </ol>
+      </section>
+
+      <section id="evidence" class="evidence-section reveal">
+        <div class="section-shell evidence-content"><div><p class="eyebrow">Verified demo evidence</p><h2 class="heading-2">A small lift, recorded honestly</h2><p class="body-3">The generated data tests the full model and serving path. It proves the pipeline works. It does not replace a MovieLens 25M evaluation or a real user experiment.</p></div>
+          <div class="metric-stack"><div class="metric"><span class="caption-3">Control Recall at 20</span><strong>0.3024</strong></div><div class="metric metric-accent"><span class="caption-3">Treatment Recall at 20</span><strong>0.3191</strong></div><div class="metric"><span class="caption-3">Ranker validation AUC</span><strong>0.8556</strong></div></div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section section-shell reveal"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 class="heading-2">Questions reviewers usually ask</h2></div><div class="faq-list">
+        <details><summary>Does the demo use real recommendation infrastructure?</summary><p>Yes. The demo runs TensorFlow Recommenders, FAISS, a DCN ranker, the FastAPI service, and the same artifact checks used by the scheduled workflow.</p></details>
+        <details><summary>Why does the page label the evidence as generated?</summary><p>The local data has learnable taste groups so the entire pipeline can run quickly. MovieLens 25M remains the required scale test for final performance claims.</p></details>
+        <details><summary>How does a new user receive recommendations?</summary><p>When there is no known history, the service returns a popularity fallback. If category metadata is available, a category preference narrows that fallback.</p></details>
+        <details><summary>What prevents experiment results from changing between requests?</summary><p>Assignment uses a stable user ID hash. Cache keys include the model version and the experiment path.</p></details>
+        <details><summary>How are model changes evaluated?</summary><p>The repository calculates Recall at K and NDCG at K on a chronological holdout, then captures exposure and click events for online CTR analysis.</p></details>
+        <details><summary>What is required before a production launch?</summary><p>Run the MovieLens 25M pipeline, validate latency and artifact health, and complete a pre registered online experiment with a defined sample size and guardrails.</p></details>
+      </div></section>
+
+      <section class="final-cta section-shell reveal"><p class="eyebrow">See the response path</p><h2 class="heading-2">Run the request. Inspect the evidence.</h2><p class="body-3">Use a known user to inspect model backed ranking or a new user to inspect the fallback behavior.</p><a class="button button-primary" href="#demo">Run a recommendation <span aria-hidden="true">→</span></a></section>
+    </main>
+    <footer class="site-footer section-shell"><a class="brand" href="#top"><span class="brand-mark">R</span> Rec engine</a><div><a href="/static/privacy.html">Privacy</a><a href="/static/terms.html">Terms</a><a href="/docs">API docs</a></div></footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+# Default pipeline, model, evaluation, and serving configuration
+data:
+  ratings_path: data/raw/demo_ratings.csv
+  movies_path: data/raw/demo_movies.csv
+  validation_fraction: 0.1
+  test_fraction: 0.2
+  minimum_positive_rating: 4.0
+  seed: 7
+
+retrieval:
+  embedding_dim: 64
+  epochs: 5
+  batch_size: 1024
+  learning_rate: 0.1
+  min_validation_recall_at_100: 0.40
+  faiss_index_type: IndexFlatIP
+  faiss_max_p95_latency_ms: 5.0
+
+ranker:
+  feature_count: 4
+  features:
+    - user_history_log
+    - item_popularity_log
+    - item_recency_decay
+    - retrieval_similarity
+  recency_half_life_seconds: 2592000
+  hard_negatives: 4
+  epochs: 12
+  batch_size: 1024
+  calibration: platt_scaling
+  models:
+    treatment: dcn_ranker
+    control: wide_and_deep_ranker
+
+evaluation:
+  k: 10
+  candidate_pool_size: 200
+  promotion_gates:
+    min_recall_at_100: 0.40
+    min_ndcg_at_10: 0.42
+    min_auc_roc: 0.72
+    max_ece: 0.05
+    max_ranking_latency_ms: 15.0
+    max_p95_e2e_latency_ms: 45.0
+
+serving:
+  artifacts_dir: artifacts
+  candidate_count: 200
+  cache_ttl_seconds: 300
+  experiment_enabled: false

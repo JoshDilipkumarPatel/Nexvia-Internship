@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "two-stage-recommender"
+version = "0.1.0"
+description = "A production-oriented two-stage personalized recommendation engine"
+requires-python = ">=3.10,<3.13"
+
+[tool.setuptools.packages.find]
+include = ["recommender*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
